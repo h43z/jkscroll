@@ -3,22 +3,25 @@ var lastAction = null
 
 const generatorIterateInputs = iterateInputs()
 
+// the prefix keeps messages apart from other scripts in the same extension
+const send = cmd => chrome.runtime.sendMessage({to: 'jkscroll', cmd})
+
 const actions = {
   'j': _=> scrollTarget.scrollBy(0, 50),
   'k': _=> scrollTarget.scrollBy(0, -50),
   'h': _=> history.back(),
   'l': _=> history.forward(),
-  't': _=> chrome.runtime.sendMessage('t'),
-  'w': _=> chrome.runtime.sendMessage('w'),
+  't': _=> send('t'),
+  'w': _=> send('w'),
   // setTimeout seems to fix pressing escape in google search
   'Escape': _=> setTimeout(_=>document.activeElement.blur(), 5),
   'G': _=> scrollTarget.scrollTo(0, scrollTarget.scrollHeight),
   'g': _=> lastAction === 'g' && scrollTarget.scrollTo(0, 0),
   'r': _=> location.reload(),
   'i': _=> generatorIterateInputs.next(),
-  'n': _=> chrome.runtime.sendMessage('n'),
-  'p': _=> chrome.runtime.sendMessage('p'),
-  'o': _=> chrome.runtime.sendMessage('o'),
+  'n': _=> send('n'),
+  'p': _=> send('p'),
+  'o': _=> send('o'),
   // make CTRL-c analog to Escape
   'c': e => e.ctrlKey && setTimeout(_=>document.activeElement.blur(), 5)
 }

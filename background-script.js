@@ -1,4 +1,7 @@
-chrome.runtime.onMessage.addListener(cmd => {
+chrome.runtime.onMessage.addListener(message => {
+  if(message?.to !== 'jkscroll') return
+
+  const {cmd} = message
   switch(cmd){
     case 'w':
       // close active tab
